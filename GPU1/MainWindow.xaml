@@ -5,24 +5,42 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:GPU1"
         mc:Ignorable="d"
-        Title="ComputeSharp GPU Demo" Height="680" Width="900" Background="#1E1E1E">
+        Title="CPU vs GPU — ComputeSharp Demo" Height="700" Width="1100" Background="#1E1E1E">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
-        <Border Grid.Row="0" Background="#111111" Margin="10,10,10,0">
-            <Image x:Name="OutputImage" Stretch="Uniform"
-                   RenderOptions.BitmapScalingMode="HighQuality"/>
+        <!-- CPU panel -->
+        <Border Grid.Row="0" Grid.Column="0" Background="#111111" Margin="10,10,5,0">
+            <Image x:Name="CpuImage" Stretch="Uniform"/>
         </Border>
 
-        <StackPanel Grid.Row="1" Orientation="Horizontal"
-                    HorizontalAlignment="Center" Margin="10">
-            <Button Content="Render Mandelbrot on GPU" Click="Button_Click"
-                    Padding="12,6" FontSize="14"/>
-            <TextBlock x:Name="StatusText" VerticalAlignment="Center"
-                       Margin="16,0,0,0" FontSize="12" Foreground="#CCCCCC"/>
-        </StackPanel>
+        <!-- GPU panel -->
+        <Border Grid.Row="0" Grid.Column="1" Background="#111111" Margin="5,10,10,0">
+            <Image x:Name="GpuImage" Stretch="Uniform"/>
+        </Border>
+
+        <!-- Status row -->
+        <TextBlock Grid.Row="1" Grid.Column="0" x:Name="CpuStatusText"
+                   Text="CPU — click Render to start" Foreground="#CCCCCC" FontSize="12"
+                   HorizontalAlignment="Center" Margin="0,6,0,2"/>
+        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="GpuStatusText"
+                   Text="GPU — click Start to animate" Foreground="#4FC3F7" FontSize="12"
+                   HorizontalAlignment="Center" Margin="0,6,0,2"/>
+
+        <!-- Button row -->
+        <Button Grid.Row="2" Grid.Column="0" x:Name="CpuButton"
+                Content="Render on CPU  (Parallel.For)" Click="CpuButton_Click"
+                HorizontalAlignment="Center" Padding="12,6" FontSize="13" Margin="0,2,0,10"/>
+        <Button Grid.Row="2" Grid.Column="1" x:Name="GpuButton"
+                Content="▶  Start GPU Animation" Click="GpuButton_Click"
+                HorizontalAlignment="Center" Padding="12,6" FontSize="13" Margin="0,2,0,10"/>
     </Grid>
 </Window>
